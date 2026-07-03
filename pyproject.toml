@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leetgpu-local"
+version = "0.1.0"
+description = "Run GPU-kernel programming challenges locally (NVIDIA CUDA first; CPU and Apple Metal backends)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "localLeetGPU contributors" }]
+keywords = ["gpu", "cuda", "kernels", "leetgpu", "benchmark", "education"]
+dependencies = ["numpy>=1.21"]
+
+[project.optional-dependencies]
+# The CUDA backend needs a CUDA-enabled PyTorch build (install the wheel that
+# matches your CUDA toolkit from pytorch.org).
+cuda = ["torch"]
+# Dev/test.
+dev = ["pytest>=7"]
+
+[project.scripts]
+leetgpu = "leetgpu.cli:main"
+
+[tool.setuptools]
+packages = ["leetgpu", "leetgpu.core", "leetgpu.backends"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

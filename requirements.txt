@@ -1,0 +1,13 @@
+# Core runtime dependency (host-side reference + comparison).
+numpy>=1.21
+
+# --- Optional, per backend (install on the machine that has the device) ---
+# The CUDA and Metal backends need PyTorch to allocate device tensors and to
+# hand raw device pointers to the compiled solve(). They are imported lazily,
+# so numpy alone is enough to run the CPU backend and the test suite.
+#
+#   NVIDIA (CUDA):  pip install torch   # a CUDA-enabled build
+#   Apple  (Metal): pip install torch   # a build with MPS support (macOS)
+#
+# Dev/test only:
+#   pip install pytest

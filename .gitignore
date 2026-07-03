@@ -1,0 +1,27 @@
+# Build artifacts
+__pycache__/
+*.py[cod]
+*.so
+*.dylib
+*.o
+*.obj
+*.metallib
+.leetgpu_build/
+build/
+dist/
+*.egg-info/
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
